@@ -13,7 +13,7 @@ video → YOLOv8n finds signs → Custom CNN names them → tracker follows each
 ## Set up
 
 **1. Train the models once on Kaggle.**
-Create a Kaggle notebook from `notebooks/train_and_export.ipynb`, follow the instructions at its top, and press **Run All** with the tab open. Download `models.zip` from `/kaggle/working` and unzip it into `models/`. Image loading prints its progress and time left. You should end up with `models/manifest.json`, `models/detector.onnx` and `models/classifier.onnx`.
+Create a Kaggle notebook from `notebooks/adas-exercise.ipynb`, follow the instructions at its top, and press **Run All** with the tab open. Download `models.zip` from `/kaggle/working` and unzip it into `models/`. Image loading prints its progress and time left. You should end up with `models/manifest.json`, `models/detector.onnx` and `models/classifier.onnx`.
 
 **2. Install and run (Windows, Python 3.10 to 3.13).**
 
