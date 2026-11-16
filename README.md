@@ -39,18 +39,20 @@ The tests need no trained models. They cover tracking, the alert rules, upload t
 
 ## Results
 
-Fill this table from `training_report.zip` and `models/manifest.json` after the Kaggle run. Report only numbers measured on your own models.
+Measured on my own trained models. Real-road results come from a small set of my own clips, so treat them as an early check, not a benchmark.
 
 | Metric | Value |
 |---|---|
-| Detector test mAP@50 / mAP@50-95 | |
-| Detector recall by sign height | |
-| Classifier family agreement on road-scene crops | |
-| Background crops above 0.8 confidence | |
-| Classifier test accuracy / macro F1 | |
-| Calibration error before / after | |
-| Detector latency on my laptop, p50 / p95 | |
-| Alert precision and recall on my own labelled drives | |
+| Detector test mAP@50 / mAP@50-95 | 0.954 / 0.815 (112 held-out GTSDB scenes, 183 signs) |
+| Detector precision / recall at confidence 0.15 | 93.1% / 95.6% |
+| Detector recall by sign height | 73.7% under 24 px (19 signs), 97.3% for 24–48 px (111), 100% over 48 px (53) |
+| Classifier test accuracy / macro F1 | 98.10% / 0.973 (GTSRB test set, 12,630 images) |
+| Classifier family agreement on road-scene crops | 100% (183 crops from labelled boxes) |
+| Background crops above 0.8 confidence | 10.6% (549 non-sign crops) |
+| Calibration temperature | 1.053 |
+| Detector latency on my laptop (CPU), p50 / p95 | 172–275 ms / 489–549 ms per frame |
+| Classifier latency on my laptop (CPU), p50 | about 30 ms per sign |
+| Early real-road check | 12 of 14 alerts correct on 4 short German clips I recorded |
 
 ## Project layout
 
