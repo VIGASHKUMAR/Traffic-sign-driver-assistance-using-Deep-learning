@@ -65,7 +65,7 @@ Measured on my own trained models. Real-road results come from a small set of my
 | `adas/pipeline.py` | Runs a whole video and writes results |
 | `adas/jobs.py`, `adas/web.py` | Background processing and the Flask app |
 | `adas/config.py` | All thresholds, each with its reason |
-| `notebooks/train_and_export.ipynb` | Training, calibration, evaluation, export |
+| `notebooks/adas-exercise.ipynb` | Training, calibration, evaluation, export |
 | `docs/DESIGN.md` | Design decisions, known limits, roadmap |
 
 Each processed video gets a folder in `data/drives/` with the annotated video, `events.csv`, `detections.csv` and sign crops. Unconfirmed signs are the starting point for future labelling and retraining.
