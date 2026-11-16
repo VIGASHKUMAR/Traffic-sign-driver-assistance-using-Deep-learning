@@ -81,7 +81,7 @@ The project explores an end-to-end traffic sign detection and recognition pipeli
 - **Limited real-world evaluation:** Initial testing was conducted on four short video clips recorded independently. This provides an early indication of system behaviour but is not sufficient to establish reliability across different driving conditions.
 - **Missing road context:** Supplementary plates, zone-specific signs and map-based road information are not currently supported.
 
-### Future Improvements
+## Future Improvements
 
 - Add a **"not a sign"** class to reduce false detections.
 - Support live camera input and real-time processing.
@@ -93,5 +93,6 @@ The project explores an end-to-end traffic sign detection and recognition pipeli
 This project builds on my earlier [Traffic Sign Recognition](https://github.com/VIGASHKUMAR/Traffic-Sign-Recognition-Using-Various-Deep-Learning-Models) project, where I trained a Custom CNN to classify 43 German traffic signs. Here, I extended it into a video-based driver-assistance prototype that finds signs, tracks them and gives alerts to the driver.
 
 
-##Author
-Vigash Kumar
+## Author
+
+**Vigash Kumar**
