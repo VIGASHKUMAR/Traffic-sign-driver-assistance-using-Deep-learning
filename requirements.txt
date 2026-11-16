@@ -1,0 +1,7 @@
+# Runtime only. No TensorFlow or PyTorch is needed to run the app: both models run through ONNX.
+Flask>=3.0,<4
+waitress>=3.0,<4
+numpy>=1.26
+opencv-python-headless>=4.9,<5
+onnxruntime>=1.18,<2
+imageio-ffmpeg>=0.5,<1

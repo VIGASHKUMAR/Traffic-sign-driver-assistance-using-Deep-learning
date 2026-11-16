@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="intake">
+  <h1>Check a drive for road signs</h1>
+  <p class="lede">Upload dashcam footage. Sign Assist boxes each sign it finds, then warns you the moment it is sure, out loud, while the video plays.</p>
+
+  {% if problem %}
+  <div class="notice" role="alert">
+    <strong>The models are not installed yet.</strong>
+    <p>{{ problem }}</p>
+  </div>
+  {% endif %}
+
+  <form id="upload" class="dropzone{% if problem %} is-disabled{% endif %}">
+    <input id="file" type="file" name="video" accept="{{ extensions }}" {% if problem %}disabled{% endif %}>
+    <label for="file">
+      <span class="dropzone-title">Drop a video here or choose a file</span>
+      <span class="dropzone-hint">MP4, MOV, AVI, MKV or WebM. German signs work best.</span>
+    </label>
+    <div class="lane" aria-hidden="true"><div class="lane-fill" id="upload-bar"></div></div>
+  </form>
+  <p class="error" id="upload-error" role="alert" hidden></p>
+</section>
+
+{% if drives %}
+<section class="history">
+  <h2>Earlier drives</h2>
+  <ul class="drive-list">
+    {% for d in drives %}
+    <li>
+      <a href="{{ url_for('drive_page', drive_id=d.id) }}">
+        <span class="drive-name">{{ d.name }}</span>
+        <span class="drive-state">
+          {% if d.status == 'done' %}{{ d.metrics.alerts }} alert{{ '' if d.metrics.alerts == 1 else 's' }} in {{ '%.0f'|format(d.duration_s) }} s
+          {% elif d.status == 'failed' %}Failed
+          {% else %}Processing{% endif %}
+        </span>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='home.js') }}"></script>{% endblock %}
