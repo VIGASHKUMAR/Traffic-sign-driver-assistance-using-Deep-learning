@@ -1,5 +1,9 @@
 # Sign Assist: traffic sign driver assistance
 
+This project builds on my earlier [Traffic Sign Recognition](https://github.com/VIGASHKUMAR/Traffic-Sign-Recognition-Using-Various-Deep-Learning-Models) project, where I trained a Custom CNN to classify 43 German traffic signs. Here, I extended it into a video-based driver-assistance prototype that finds signs, tracks them and gives spoken alerts.
+
+I set the goals, trained and tested the models, and tested the app on my own videos. An AI coding assistant helped with the design and much of the code.
+
 Upload dashcam footage. The app boxes each traffic sign, identifies it, follows it across frames, and warns the driver out loud once it is sure: "Speed limit 30 from now on", "Dangerous bend to the left ahead". The screen keeps showing the current limit.
 
 This grew out of my GTSRB classification project. That Custom CNN is still the part that reads the sign.
