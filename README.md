@@ -70,6 +70,25 @@ Measured on my own trained models. Real-road results come from a small set of my
 
 Each processed video gets a folder in `data/drives/` with the annotated video, `events.csv`, `detections.csv` and sign crops. Unconfirmed signs are the starting point for future labelling and retraining.
 
-## Limits
+## Limitations
 
-This is a research prototype, not a safety system. It reviews recorded video, so it cannot warn a driver on the road yet, and it must not be relied on while driving. See `docs/DESIGN.md` for what it cannot do.
+> **Disclaimer:** This is an independent research prototype, not a finished or safety-certified driver-assistance system. Its predictions are not always reliable and must not be used to make driving decisions or relied upon while driving.
+
+The project explores an end-to-end traffic sign detection and recognition pipeline. Its current limitations reflect the available training data, hardware and testing resources.
+
+- **Limited training data:** The object detector was trained on 741 road scenes, while the classifier recognises only 43 traffic-sign classes from the German Traffic Sign Recognition Benchmark (GTSRB). Signs outside these classes, such as no-stopping signs, may be misclassified.
+- **Hardware constraints:** Model training was performed using Kaggle's free GPU resources. The application currently runs on a laptop CPU, processing approximately 2.5–3.5 analysed frames per second. It supports recorded-video analysis rather than real-time operation.
+- **Limited real-world evaluation:** Initial testing was conducted on four short video clips recorded independently. This provides an early indication of system behaviour but is not sufficient to establish reliability across different driving conditions.
+- **Missing road context:** Supplementary plates, zone-specific signs and map-based road information are not currently supported.
+
+### Future Improvements
+
+- Add a **"not a sign"** class to reduce false detections.
+- Support live camera input and real-time processing.
+- Evaluate performance on longer drives and more diverse road conditions.
+- Expand traffic-sign recognition beyond the current 43 classes.
+- Incorporate supplementary plates and road-context information.
+
+
+Author
+Vigash Kumar
